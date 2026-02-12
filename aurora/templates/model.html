@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Modeling: KP Index & Regression</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <div class="nav-left">
+      <img src="{{ url_for('static', filename='logo.png') }}" class="logo" alt="Logo">
+      <span class="brand-name">BorealBeacon</span>
+    </div>
+    <div class="nav-right">
+      <a href="/">Home</a>
+      <a href="/stats"> KP Index</a>
+      <a href="/forecast">Forecast</a>
+      
+      <a href="/analysis"> Appearance Analysis</a>
+	  <a href="/upload"> Graphs</a>
+      <a href="/about">About</a>
+    </div>
+  </nav>
+
+  <section class="model-section">
+ 
+  <h1 style="color: #64ffda;">📈 Aurora Prediction</h1> 
+  <table>
+    <thead>
+      <tr>
+        <th>Mean</th><th>Median</th><th>Mode</th><th>Std Dev</th><th>Prediction</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in data %}
+      <tr>
+        <td>{{ row['Mean'] }}</td>
+        <td>{{ row['Median'] }}</td>
+        <td>{{ row['Mode'] }}</td>
+        <td>{{ row['StdDev'] }}</td>
+        
+        <td>
+          {% if row['Predicted'] == 1 %}
+            <span style="color: lightgreen;">Visible 🌌</span>
+          {% else %}
+            <span style="color: red;">Not Visible 🚫</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+ 
+</body>
+</html>

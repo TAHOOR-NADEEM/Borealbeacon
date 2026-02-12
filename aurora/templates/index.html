@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BorealBeacon</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <!-- Transparent Navbar -->
+  <nav>
+  <div class="nav-left">
+    <!-- Logo on the left side -->
+    <img src="{{ url_for('static', filename='logo.png') }}" class="logo" alt="Logo">
+    <span class="brand-name">BorealBeacon</span> <!-- Your brand name -->
+  </div>
+  <div class="nav-right">
+    
+    <a href="/stats">KP Index</a>
+    <a href="/forecast">Forecast</a>
+	<a href="/analysis">Appearance Analysis</a>
+ 
+ <a href="/model">visibility Modeling</a>
+ <a href="/upload"> Graphs</a>
+    <a href="/about">About</a> <!-- Add highlight class for About link -->
+  </div>
+</nav>
+
+
+
+  <!-- Hero Text Centered -->
+  <div class="main-container">
+    <h1 class="hero-title">BorealBeacon</h1>
+<p class="hero-subtitle">See the sky come alive — live forecasts of Northern Lights</p>
+
+    <a href="/forecast" class="glow-button">View Forecast</a>
+  </div>
+</body>
+</html>

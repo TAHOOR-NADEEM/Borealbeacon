@@ -1,0 +1,472 @@
+/* ---------- Reset & Global ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+background-image: url('/static/f.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  min-height: 100vh;
+  color: white;
+}
+
+/* ---------- Navigation ---------- */
+/* ---------- Modern Glassy Navbar ---------- */
+nav {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 1100px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 15px 30px;
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  z-index: 1000;
+  box-shadow: 0 0 20px rgba(100, 255, 218, 0.15);
+}
+/* ---------- Navbar Flex with Logo ---------- */
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 15px 30px;
+  width: 90%;
+  max-width: 1100px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  height: 40px;
+  margin-right: 10px;
+  border-radius: 8px;
+}
+
+.brand-name {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #64ffda;
+  letter-spacing: 1px;
+}
+
+.nav-right a {
+  margin-left: 20px;
+  color: #64ffda;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: color 0.3s;
+}
+
+.nav-right a:hover {
+  color: #ffffff;
+}
+
+
+/* ---------- Navbar Links ---------- */
+nav a {
+  color: #64ffda;
+  text-decoration: none;
+  margin: 0 15px;
+  font-weight: bold;
+  font-size: 1rem;
+  position: relative;
+  transition: 0.3s ease;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  left: 0;
+  bottom: -4px;
+  background: #64ffda;
+  transition: 0.3s ease;
+}
+
+nav a:hover {
+  color: #ffffff;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* ---------- Home Hero Section ---------- */
+.main-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+  padding: 0 20px;
+  background: rgba(0, 0, 0, 0.4);
+}
+.main-container h1 {
+  font-size: 3.5rem;
+  margin-bottom: 20px;
+}
+.main-container p {
+  font-size: 1.5rem;
+  margin-bottom: 30px;
+}
+/* ---------- Beautiful Hero Heading ---------- */
+.hero-title {
+ .hero-title {
+  font-size: 4rem;
+  font-weight: bold;
+  background: linear-gradient(to right, #64ffda, #8eecf5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: glow 3s ease-in-out infinite alternate;
+}
+
+}
+
+.hero-subtitle {
+  font-size: 1.4rem;
+  color: #dddddd;
+  max-width: 600px;
+  text-align: center;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+/* Optional glowing animation */
+@keyframes glow {
+  from {
+    text-shadow: 0 0 5px rgba(100, 255, 218, 0.2), 0 0 10px rgba(100, 255, 218, 0.1);
+  }
+  to {
+    text-shadow: 0 0 25px rgba(100, 255, 218, 0.6), 0 0 50px rgba(100, 255, 218, 0.4);
+  }
+}
+
+
+/* ---------- Glow Button ---------- */
+.glow-button,
+.button,
+.button.small {
+  display: inline-block;
+  background-color: #64ffda;
+  color: #121629;
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: bold;
+  text-decoration: none;
+  box-shadow: 0 0 20px #64ffda88;
+  transition: all 0.3s ease;
+}
+.glow-button:hover,
+.button:hover,
+.button.small:hover {
+  background-color: #52e0b5;
+  color: white;
+  box-shadow: 0 0 30px #52e0b577;
+}
+.button.small {
+  padding: 8px 16px;
+  font-size: 0.9rem;
+}
+
+/* ---------- Stats Box ---------- */
+.home-stats {
+  text-align: center;
+  margin: 120px auto 40px;
+  max-width: 500px;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+.home-stats h2 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+.kp-value {
+  font-size: 4rem;
+  color: #64ffda;
+  margin: 10px 0;
+}
+.kp-time {
+  font-size: 1rem;
+  color: #bbb;
+}
+
+/* ---------- Forecast Table ---------- */
+table {
+  width: 90%;
+  max-width: 1000px;
+  margin: 40px auto;
+  border-collapse: collapse;
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+th, td {
+  padding: 14px 18px;
+  text-align: center;
+}
+th {
+  background: #2a2d42;
+  color: #ffffff;
+}
+tr:nth-child(even) {
+  background: rgba(31, 34, 48, 0.8);
+}
+tr:hover {
+  background: rgba(50, 54, 90, 0.8);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .main-container h1 {
+    font-size: 2rem;
+  }
+  .main-container p {
+    font-size: 1rem;
+  }
+  nav a {
+    margin-right: 10px;
+    font-size: 0.9rem;
+  }
+  .kp-value {
+    font-size: 3rem;
+  }
+  th, td {
+    font-size: 0.9rem;
+    padding: 10px;
+  }
+}
+
+.about-section {
+  margin: 120px auto 60px;
+  max-width: 800px;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 0 15px rgba(100, 255, 218, 0.2);
+  color: white;
+  line-height: 1.6;
+}
+.about-section h1 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: #64ffda;
+  text-align: center;
+}
+.about-section h2 {
+  font-size: 1.5rem;
+  margin-top: 30px;
+  color: #8efcf0;
+}
+.about-section p {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+}
+.about-section a {
+  color: #64ffda;
+  text-decoration: underline;
+}
+.solar-section {
+  margin: 120px auto;
+  max-width: 600px;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(100, 255, 218, 0.15);
+}
+
+.solar-section h1 {
+  color: #64ffda;
+  margin-bottom: 20px;
+}
+
+.solar-section p {
+  font-size: 1.2rem;
+  margin: 10px 0;
+  color: #ffffff;
+}
+/* ---------- MODELING PAGE ---------- */
+.model-section {
+  max-width: 1000px;
+  margin: 80px auto;
+  padding: 30px 20px;
+  background-color: rgba(255, 255, 255, 0.92);
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+.model-section h1,
+.model-section h2 {
+  text-align: center;
+  color: #1d3557;
+  margin-bottom: 20px;
+}
+
+.model-section p {
+  font-size: 18px;
+  text-align: center;
+  color: #333;
+}
+
+.model-section img {
+  display: block;
+  margin: 20px auto;
+  max-width: 90%;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* KP regression equation */
+.kp-equation {
+  font-weight: bold;
+  font-size: 20px;
+  text-align: center;
+  color: #0b5b85;
+  margin: 15px 0 30px;
+}
+
+/* Map container */
+#aurora-map {
+  height: 400px;
+  width: 100%;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+/* ---------- KP STATS PAGE STYLING ---------- */
+.kp-section {
+  max-width: 950px;
+  margin: 120px auto 60px;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 35px 30px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(100, 255, 218, 0.12);
+}
+
+.kp-section h1,
+.kp-section h2 {
+  color: #64ffda;
+  margin-bottom: 20px;
+}
+
+.kp-section p {
+  font-size: 1.2rem;
+  color: #e6f1ff;
+  margin-bottom: 10px;
+}
+
+.kp-value {
+  font-size: 4rem;
+  color: #64ffda;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+/* For optional graph if used */
+.analysis-graph {
+  max-width: 90%;
+  margin: 30px auto;
+  display: block;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+/* Map inside KP stats section */
+#aurora-map {
+  height: 400px;
+  width: 100%;
+  border-radius: 12px;
+  margin-top: 30px;
+  box-shadow: 0 0 15px rgba(100, 255, 218, 0.1);
+}
+table {
+  background: rgba(0, 0, 0, 0.5); /* translucent black */
+  color: white;
+  border-collapse: collapse;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+th, td {
+  padding: 12px 15px;
+  text-align: center;
+  background: transparent;
+}
+/* Translucent container */
+.model-section {
+  max-width: 1000px;
+  margin: 80px auto;
+  padding: 30px 20px;
+  background: rgba(0, 0, 0, 0.5); /* <- translucent */
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+  color: white;
+}
+
+/* Ensure table itself is transparent */
+.model-section table {
+  width: 100%;
+  border-collapse: collapse;
+  background: transparent; /* <- let the container show through */
+  margin-top: 20px;
+}
+
+.model-section th,
+.model-section td {
+  padding: 12px 15px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: transparent; /* <- remove white fill */
+  color: #fff;
+}
+
+.model-section th {
+  background: rgba(255,255,255,0.1);
+}
+
+.model-section tr:nth-child(even) {
+  background: rgba(255,255,255,0.05);
+}
+.content {
+    padding: 100px 50px;  /* This pushes image down from nav */
+    text-align: center;
+}
+
+.graph-img {
+    width: 80%;
+    max-width: 800px;
+    height: auto;
+    border: 1px solid #ccc;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}

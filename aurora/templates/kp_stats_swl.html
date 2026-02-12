@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>KP from SpaceWeatherLive</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <div class="nav-left">
+      <img src="{{ url_for('static', filename='logo.png') }}" class="logo" alt="Logo">
+      <span class="brand-name">BorealBeacon</span>
+    </div>
+    <div class="nav-right">
+      <a href="/">Home</a>
+      <a href="/stats">Live KP Index</a>
+      <a href="/forecast">Forecast</a>
+      <a href="/analysis">Analysis</a>
+      <a href="/solar">Solar Wind</a>
+      <a href="/model">Modeling</a>
+      <a href="/stats_swl" class="active">SWL KP Index</a>
+      <a href="/about">About</a>
+    </div>
+  </nav>
+
+  <!-- SpaceWeatherLive KP Stats -->
+  <section class="kp-section">
+    <h1>Live KP Index (SpaceWeatherLive)</h1>
+    <p>The latest KP Index value is:</p>
+    <h2 class="kp-value">{{ kp_index }}</h2>
+    <p>Last updated at: <strong>{{ time }}</strong></p>
+  </section>
+</body>
+</html>

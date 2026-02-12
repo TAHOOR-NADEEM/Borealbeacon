@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About BorealBeacon</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav>
+    <div class="nav-left">
+      <img src="{{ url_for('static', filename='logo.png') }}" class="logo" alt="Logo">
+      <span class="brand-name">BorealBeacon</span>
+    </div>
+    <div class="nav-right">
+      <a href="/">Home</a>
+      <a href="/stats"> KP Index</a>
+      <a href="/forecast">Forecast</a>
+	  <a href="/analysis">Appearance Analysis</a>
+	  
+	   <a href="/model">visibility Modeling</a>
+<a href="/upload"> Graphs</a>
+      
+    </div>
+  </nav>
+
+  <section class="about-section">
+    <h1>About BorealBeacon</h1>
+
+    <p><strong>BorealBeacon</strong> is your real-time companion for experiencing the magical beauty of the Northern Lights. Whether you’re an aurora chaser, traveler, photographer, or just a dreamer — we help you track and forecast auroras with precision and style.</p>
+
+    <h2>✨ What We Do</h2>
+    <p>We use live KP Index data from NOAA’s space weather APIs to forecast aurora visibility across the globe. Our clean interface makes it easy to monitor geomagnetic activity and plan your perfect aurora moment.</p>
+
+    <h2>👩‍💻 Who Built This?</h2>
+    <p>This platform was designed and developed by <strong>Tahoor,Noor-ul-huda,Zainab Attique,khansa Zumer,Rameen</strong> as a passion project combining software design, real-time APIs, and a love for astronomy.</p>
+
+    <h2>📫 Get in Touch</h2>
+    <p>Want to collaborate or provide feedback? Drop us a message at <a href="mailto:your@email.com">your@email.com</a></p>
+  </section>
+</body>
+</html>

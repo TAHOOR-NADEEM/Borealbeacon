@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Live KP Index</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+  <style>
+    #aurora-map {
+      height: 400px;
+      width: 100%;
+      margin: 20px 0;
+    }
+    .kp-section {
+      max-width: 1000px;
+      margin: 100px auto 50px;
+      padding: 0 20px;
+    }
+    .analysis-graph {
+      max-width: 90%;
+      margin: 20px auto;
+      display: block;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 30px;
+    }
+    th, td {
+      padding: 12px 15px;
+      text-align: center;
+      border: 1px solid #ccc;
+    }
+    th {
+      background-color: #222;
+      color: #64ffda;
+    }
+    tr:nth-child(even) {
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <div class="nav-left">
+      <img src="{{ url_for('static', filename='logo.png') }}" class="logo" alt="Logo">
+      <span class="brand-name">BorealBeacon</span>
+    </div>
+    <div class="nav-right">
+      <a href="/">Home</a>
+      <a href="/stats" class="active">KP Index</a>
+      <a href="/forecast">Forecast</a>
+      <a href="/analysis">Appearance Analysis</a>
+     
+      <a href="/model">visibility Modeling</a>
+	  <a href="/upload"> Graphs</a>
+      <a href="/about">About</a>
+    </div>
+  </nav>
+
+  <!-- KP Index Display -->
+  <section class="kp-section">
+    <h1> April's KP Index</h1>
+    <p>The latest KP Index value is:</p>
+    <h2 class="kp-value">{{ kp_index }}</h2>
+    <p>Last updated at: <strong>{{ time }}</strong></p>
+
+    {% if graph %}
+      <h2>KP Index Trend</h2>
+      <div class="analysis-graph">
+        {{ graph | safe }}
+      </div>
+    {% endif %}
+  </section>
+
+  <!-- Monthly Data Table -->
+  <!-- Daily KP Table with 5 KP Values -->
+<section class="kp-section">
+  <h2>📅 Daily KP Index (5 Readings per Day)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>KP 1</th>
+        <th>KP 2</th>
+        <th>KP 3</th>
+        <th>KP 4</th>
+        <th>KP 5</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in data %}
+      <tr>
+        <td>{{ row['Date'] }}</td>
+        <td>{{ row['KP1'] }}</td>
+        <td>{{ row['KP2'] }}</td>
+        <td>{{ row['KP3'] }}</td>
+        <td>{{ row['KP4'] }}</td>
+        <td>{{ row['KP5'] }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+
+  <!-- Map Section -->
+  <section id="map-section" class="kp-section">
+    <h2>Aurora Visibility Map</h2>
+    <div id="aurora-map"></div>
+  </section>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+  <script>
+    const iconGreen = "{{ url_for('static', filename='green-marker.png') }}";
+    const iconYellow = "{{ url_for('static', filename='yellow-marker.png') }}";
+    const iconRed = "{{ url_for('static', filename='red-marker.png') }}";
+
+    var map = L.map('aurora-map').setView([50, 0], 2);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    var auroraRegions = [
+      { lat: 60, lon: 10, kp: 7 },
+      { lat: 40, lon: -100, kp: 6 },
+      { lat: -45, lon: 90, kp: 4 }
+    ];
+
+    auroraRegions.forEach(function(region) {
+      let iconUrl = region.kp >= 7 ? iconGreen : region.kp >= 5 ? iconYellow : iconRed;
+
+      let marker = L.marker([region.lat, region.lon], {
+        icon: L.icon({
+          iconUrl: iconUrl,
+          iconSize: [25, 41],
+          iconAnchor: [12, 41]
+        })
+      }).addTo(map);
+
+      marker.bindPopup(`<b>Aurora Visibility</b><br>KP Index: ${region.kp}`);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Graphical Analysis</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='graph_style.css') }}">
+</head>
+<body>
+    <!-- Navbar Start -->
+   <nav>
+    <div class="nav-left">
+      <img src="{{ url_for('static', filename='logo.png') }}" class="logo" alt="Logo">
+      <span class="brand-name">BorealBeacon</span>
+    </div>
+    <div class="nav-right">
+      <a href="/">Home</a>
+      <a href="/stats"> KP Index</a>
+      <a href="/forecast">Forecast</a>
+      <a href="/analysis"> Appearance Analysis</a>
+	  <a href="/model"> visibility modeling</a>
+      <a href="/about">About</a>
+    </div>
+  </nav>
+    <!-- Navbar End -->
+
+    <h1>Graphical Analysis - Aurora Tracker</h1>
+
+    <canvas id="kpLineChart"></canvas>
+    <canvas id="statsBarChart"></canvas>
+
+    <script>
+        const labels = {{ labels|tojson }};
+        const kpData = {{ kp_data|tojson }};
+        const analysisData = {{ analysis_data|tojson }};
+
+        new Chart(document.getElementById('kpLineChart'), {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    { label: 'KP1', data: kpData.KP1, borderColor: 'blue', fill: false },
+                    { label: 'KP2', data: kpData.KP2, borderColor: 'green', fill: false },
+                    { label: 'KP3', data: kpData.KP3, borderColor: 'red', fill: false },
+                    { label: 'KP4', data: kpData.KP4, borderColor: 'orange', fill: false },
+                    { label: 'KP5', data: kpData.KP5, borderColor: 'purple', fill: false }
+                ]
+            }
+        });
+
+        new Chart(document.getElementById('statsBarChart'), {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [
+                    { label: 'Mean', data: analysisData.Mean, backgroundColor: 'rgba(75, 192, 192, 0.6)' },
+                    { label: 'Median', data: analysisData.Median, backgroundColor: 'rgba(153, 102, 255, 0.6)' },
+                    { label: 'Mode', data: analysisData.Mode, backgroundColor: 'rgba(255, 159, 64, 0.6)' }
+                ]
+            }
+        });
+    </script>
+</body>
+</html>

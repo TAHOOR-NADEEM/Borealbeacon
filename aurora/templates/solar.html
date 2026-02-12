@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Solar Wind Data</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    .solar-section {
+      max-width: 1000px;
+      margin: 120px auto;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(100, 255, 218, 0.15);
+      color: white;
+    }
+    .solar-section h1 {
+      text-align: center;
+      color: #64ffda;
+      margin-bottom: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      padding: 12px 15px;
+      border: 1px solid #444;
+      text-align: center;
+    }
+    th {
+      background: #2a2d42;
+      color: #64ffda;
+    }
+    tr:nth-child(even) {
+      background: rgba(255, 255, 255, 0.05);
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-left">
+    <img src="{{ url_for('static', filename='logo.png') }}" class="logo" alt="Logo">
+    <span class="brand-name">BorealBeacon</span>
+  </div>
+  <div class="nav-right">
+    <a href="/">Home</a>
+    <a href="/stats"> KP Index</a>
+    <a href="/forecast">Forecast</a>
+    <a href="/analysis">Appearance Analysis</a>
+    <a href="/solar" class="active">Solar Wind</a>
+    <a href="/model">visibility Modeling</a>
+    <a href="/about">About</a>
+  </div>
+</nav>
+
+<section class="solar-section">
+  <h1>🌞 Daily Solar Wind Averages</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Avg Speed (km/s)</th>
+        <th>Avg Density (p/cm³)</th>
+        <th>Avg BZ (nT)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in data %}
+      <tr>
+        <td>{{ row['Date'] }}</td>
+        <td>{{ row['Speed'] }}</td>
+        <td>{{ row['Density'] }}</td>
+        <td>{{ row['BZ'] }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+</body>
+</html>

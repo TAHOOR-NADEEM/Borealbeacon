@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Graphical Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <div class="nav-left">
+            <img src="{{ url_for('static', filename='logo.png') }}" class="logo" alt="Logo">
+            <span class="brand-name">BorealBeacon</span>
+        </div>
+        <div class="nav-right">
+            <a href="/">Home</a>
+            <a href="/stats">KP Index</a>
+            <a href="/forecast">Forecast</a>
+            <a href="/analysis">Appearance Analysis</a>
+            <a href="/model">Visibility Modeling</a>
+            <a href="/about">About</a>
+        </div>
+    </nav>
+
+    <div class="content">
+        <h1>KP Index Analysis</h1>
+        <img src="{{ url_for('static', filename='uploads/graph.png') }}" alt="Graph Image" class="graph-img">
+    <h1>Visibility modeling</h1>
+        <img src="{{ url_for('static', filename='uploads/g1.png') }}" alt="Graph Image" class="graph-img">
+	<h1>Aurora chance </h1>
+        <img src="{{ url_for('static', filename='uploads/g2.png') }}" alt="Graph Image" class="graph-img">
+	</div>
+	
+</body>
+</html>
